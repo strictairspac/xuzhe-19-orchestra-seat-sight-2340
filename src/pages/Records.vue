@@ -9,6 +9,7 @@ import { useWorkspace, workspace } from '../store'
 import SectionHead from '../components/SectionHead.vue'
 import RecordTable from '../components/RecordTable.vue'
 import RecordEditor from '../components/RecordEditor.vue'
+import MeasureConsole from '../components/MeasureConsole.vue'
 
 const app = useWorkspace()
 const query = ref('')
@@ -19,11 +20,14 @@ const visible = computed(() => matchingRecords(app.state.items, query.value, gro
 </script>
 
 <template>
-  <main>
-    <SectionHead :title="meta.modules[1]" hint="筛选本批资料。演算可直接引用这里的记录。">
-      <AppButton v-if="editable" primary @click="edited = emptyRecord(fields)">新增记录</AppButton>
-    </SectionHead>
+<main>
+  <SectionHead :title="meta.modules[1]" hint="筛选本批资料，导出测量底稿并合并交回的离线测量单。">
+    <AppButton v-if="editable" primary @click="edited = emptyRecord(fields)">新增记录</AppButton>
+  </SectionHead>
+  <div class="page-stack">
+    <MeasureConsole />
     <section class="panel">
+      <h2>点位原始记录</h2>
       <div class="filters">
         <label class="field"><span>搜索记录</span><input v-model="query" type="search" placeholder="名称、分组、备注或字段值" /></label>
         <label class="field"><span>分组</span><select v-model="group"><option value="">全部分组</option>
@@ -33,6 +37,7 @@ const visible = computed(() => matchingRecords(app.state.items, query.value, gro
       </div>
       <RecordTable :items="visible" :fields="fields" :editable="editable" @edit="edited = $event" />
     </section>
-    <RecordEditor v-if="edited && editable" :source="edited" :on-save="workspace.save" :on-remove="workspace.remove" @close="edited = undefined" />
-  </main>
+  </div>
+  <RecordEditor v-if="edited && editable" :source="edited" :on-save="workspace.save" :on-remove="workspace.remove" @close="edited = undefined" />
+</main>
 </template>

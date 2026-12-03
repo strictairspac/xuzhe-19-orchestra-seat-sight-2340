@@ -75,3 +75,43 @@ html[data-industry="3"] .hero-figure { background: color-mix(in oklch, var(--acc
   .filters { grid-template-columns: 1fr 1fr; }
   .filters small { grid-column: 1 / -1; }
 }
+
+.page-stack { display: grid; gap: 20px; }
+.measure-panel { display: grid; gap: 10px; }
+.measure-head { justify-content: space-between; align-items: baseline; }
+.measure-head h2 { margin-bottom: 0; }
+.file-pick { position: relative; display: inline-flex; overflow: hidden; }
+.file-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.hint { font-size: 13px; margin: 0; }
+.notice { color: var(--good); font-size: 14px; margin: 0; }
+.sheet-list { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+.sheet-list h3 { margin: 0; font-size: 14px; }
+.sheet-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sheet-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; }
+.sheet-crew { font-weight: 600; }
+.field-entry summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); }
+.form-inline { display: grid; gap: 10px; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto auto; align-items: end; margin-top: 10px; }
+.check-field { min-width: max-content; }
+.check-field > span { display: flex; align-items: center; gap: 7px; font-weight: 400; }
+.track-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.track-card { border: 1px solid var(--line); background: var(--bg); padding: 13px 15px; display: grid; gap: 10px; }
+.track-card[data-status=conflict], .track-card[data-status=pending] { border-left: 4px solid var(--warn); padding-left: 12px; }
+.track-card[data-status=removed] { opacity: .78; }
+.track-head { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.track-head h3 { margin-bottom: 1px; }
+.track-facts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); margin: 0; }
+.track-facts dt { font-size: 12px; color: var(--muted); }
+.track-facts dd { margin: 1px 0 0; font-variant-numeric: tabular-nums; }
+.track-facts dd small { margin-left: 6px; }
+.reading-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.reading-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; font-size: 13px; background: var(--panel); border: 1px solid var(--line); padding: 7px 9px; }
+.reading-index { font: 600 11px var(--code); color: var(--accent); border: 1px solid var(--accent); padding: 1px 5px; border-radius: 2px; }
+.reading-pair { font-variant-numeric: tabular-nums; font-weight: 600; }
+.reading-mark { margin-left: auto; color: var(--good); font-size: 12px; font-weight: 600; }
+.reading-empty, .field-note { font-size: 12px; margin: 0; }
+.field-note { color: var(--warn); }
+.track-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px dashed var(--line); padding-top: 10px; }
+.note-input { flex: 1 1 180px; min-height: 34px; }
+@media (max-width: 720px) {
+  .form-inline { grid-template-columns: 1fr 1fr; }
+}
